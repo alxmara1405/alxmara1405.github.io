@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alexander Costea</title>
+  <meta name="description" content="Alexander Costea — Finance & Computer Science student at the University of Nebraska-Lincoln. Former Deployment Strategist at Palantir." />
+  <meta property="og:title" content="Alexander Costea" />
+  <meta property="og:description" content="Finance & Computer Science student at UNL. Former Deployment Strategist at Palantir." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Source+Sans+3:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #f8f7f4;
+      --surface: #ffffff;
+      --ink: #18181b;
+      --ink-muted: #52525b;
+      --accent: #1d3461;
+      --border: #e4e4e7;
+      --font-serif: 'Playfair Display', Georgia, serif;
+      --font-sans: 'Source Sans 3', system-ui, sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── Layout ─────────────────────────────────────── */
+    .container {
+      max-width: 740px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ── Header ─────────────────────────────────────── */
+    header {
+      padding: 72px 0 48px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .name {
+      font-family: var(--font-serif);
+      font-size: clamp(2.2rem, 6vw, 3rem);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      line-height: 1.1;
+    }
+
+    .tagline {
+      margin-top: 10px;
+      font-size: 1rem;
+      font-weight: 400;
+      color: var(--ink-muted);
+    }
+
+    .contact {
+      margin-top: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 20px;
+      font-size: 0.875rem;
+      color: var(--ink-muted);
+    }
+
+    .contact a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .contact a:hover { text-decoration: underline; }
+
+    /* ── Sections ────────────────────────────────────── */
+    section {
+      padding: 40px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    section:last-child { border-bottom: none; }
+
+    .section-label {
+      font-family: var(--font-sans);
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 24px;
+    }
+
+    /* ── Entry (experience / education / etc.) ───────── */
+    .entry { margin-bottom: 28px; }
+    .entry:last-child { margin-bottom: 0; }
+
+    .entry-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+
+    .entry-title {
+      font-family: var(--font-serif);
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .entry-location {
+      font-size: 0.825rem;
+      color: var(--ink-muted);
+      white-space: nowrap;
+    }
+
+    .entry-sub {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 2px;
+      margin-top: 2px;
+    }
+
+    .entry-role {
+      font-size: 0.9rem;
+      font-style: italic;
+      color: var(--ink-muted);
+    }
+
+    .entry-date {
+      font-size: 0.825rem;
+      color: var(--ink-muted);
+    }
+
+    .entry-body {
+      margin-top: 10px;
+    }
+
+    .entry-body ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .entry-body li {
+      font-size: 0.9rem;
+      color: #3f3f46;
+      padding-left: 16px;
+      position: relative;
+      margin-bottom: 5px;
+      line-height: 1.55;
+    }
+
+    .entry-body li::before {
+      content: '—';
+      position: absolute;
+      left: 0;
+      color: var(--border);
+      font-weight: 300;
+    }
+
+    .entry-body p {
+      font-size: 0.9rem;
+      color: #3f3f46;
+      line-height: 1.55;
+    }
+
+    /* ── Skills ──────────────────────────────────────── */
+    .skills-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .skill-tag {
+      display: inline-block;
+      padding: 4px 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 3px;
+      font-size: 0.825rem;
+      color: var(--ink-muted);
+    }
+
+    /* ── GPA / detail badge ──────────────────────────── */
+    .detail {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--accent);
+      margin-top: 4px;
+    }
+
+    /* ── Footer ──────────────────────────────────────── */
+    footer {
+      padding: 32px 0;
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+    }
+
+    /* ── Responsive ──────────────────────────────────── */
+    @media (max-width: 520px) {
+      .entry-header { flex-direction: column; }
+      .entry-sub { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+
+    <header>
+      <h1 class="name">Alexander Costea</h1>
+      <p class="tagline">Finance &amp; Computer Science · University of Nebraska-Lincoln</p>
+      <div class="contact">
+        <span>Lincoln, NE</span>
+        <a href="tel:5317392484">(531) 739-2484</a>
+        <a href="mailto:alexandercostea05@gmail.com">alexandercostea05@gmail.com</a>
+      </div>
+    </header>
+
+    <section>
+      <p class="section-label">Education</p>
+      <div class="entry">
+        <div class="entry-header">
+          <span class="entry-title">University of Nebraska-Lincoln</span>
+          <span class="entry-location">Lincoln, NE</span>
+        </div>
+        <div class="entry-sub">
+          <span class="entry-role">B.S. Business Administration — Finance; Minor: Computer Science</span>
+          <span class="entry-date">Dec 2028</span>
+        </div>
+        <span class="detail">GPA: 3.80 / 4.00</span>
+      </div>
+    </section>
+
+    <section>
+      <p class="section-label">Experience</p>
+
+      <div class="entry">
+        <div class="entry-header">
+          <span class="entry-title">Palantir</span>
+          <span class="entry-location">New York City, NY</span>
+        </div>
+        <div class="entry-sub">
+          <span class="entry-role">Deployment Strategist</span>
+          <span class="entry-date">Aug 2025 – Dec 2025</span>
+        </div>
+        <div class="entry-body">
+          <ul>
+            <li>Combined data analysis, consulting, and product management in a client-facing role, leveraging Palantir software and AI to deliver meaningful outcomes for customer operations.</li>
+            <li>Traveled onsite to customers and consulted with users and executives to align deliverables with their specific enterprise use cases.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="entry">
+        <div class="entry-header">
+          <span class="entry-title">Union Bank and Trust</span>
+          <span class="entry-location">Lincoln, NE</span>
+        </div>
+        <div class="entry-sub">
+          <span class="entry-role">Bank Teller</span>
+          <span class="entry-date">Oct 2024 – Aug 2025</span>
+        </div>
+        <div class="entry-body">
+          <ul>
+            <li>Processed financial transactions for 50+ individuals daily with accuracy and efficiency.</li>
+            <li>Handled deposits, withdrawals, credit card and loan payments using knowledge of financial protocols.</li>
+            <li>Complied with banking and security regulations to protect customer funds and information.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <p class="section-label">Involvement</p>
+
+      <div class="entry">
+        <div class="entry-header">
+          <span class="entry-title">FBLA — Future Business Leaders of America</span>
+          <span class="entry-location">Lincoln, NE</span>
+        </div>
+        <div class="entry-sub">
+          <span class="entry-role">Vice President</span>
+          <span class="entry-date">Jan 2023 – May 2025</span>
+        </div>
+        <div class="entry-body">
+          <ul>
+            <li>Assisted the president and chapter advisor on fundraising, event planning, and chapter meetings.</li>
+            <li>Promoted business ideals and professional development across a nationwide student organization.</li>
+            <li>Competed at State and National levels.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="entry">
+        <div class="entry-header">
+          <span class="entry-title">Lincoln Youth Symphony</span>
+          <span class="entry-location">Lincoln, NE</span>
+        </div>
+        <div class="entry-sub">
+          <span class="entry-role">Member</span>
+          <span class="entry-date">Aug 2022 – Aug 2024</span>
+        </div>
+        <div class="entry-body">
+          <ul>
+            <li>Performed in a competitive, exclusive student orchestra selected from the best musicians in the city.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <p class="section-label">Volunteer</p>
+      <div class="entry">
+        <div class="entry-header">
+          <span class="entry-title">People's City Mission</span>
+          <span class="entry-location">Lincoln, NE</span>
+        </div>
+        <div class="entry-sub">
+          <span class="entry-role">Volunteer</span>
+          <span class="entry-date">Sep 2024 – Dec 2024</span>
+        </div>
+        <div class="entry-body">
+          <ul>
+            <li>Served meals during kitchen dinner shifts and organized donations during warehouse shifts to support community members in need.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <p class="section-label">Honors</p>
+      <div class="entry">
+        <div class="entry-body">
+          <p>Student Council Member &mdash; Aug 2023 – May 2025</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <p class="section-label">Skills</p>
+      <div class="skills-row">
+        <span class="skill-tag">Palantir Foundry</span>
+        <span class="skill-tag">Palantir AIP</span>
+        <span class="skill-tag">Claude Code</span>
+        <span class="skill-tag">Salesforce</span>
+        <span class="skill-tag">Excel</span>
+      </div>
+    </section>
+
+  </div>
+
+  <footer>
+    <div class="container">
+      &copy; 2026 Alexander Costea
+    </div>
+  </footer>
+
+</body>
+</html>
